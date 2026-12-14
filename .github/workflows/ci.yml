@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check repository boundaries
+        run: |
+          test -s .gitignore
+          for path in .env .cache/source.json runs/demo/report.md reports/draft.md research_notes/draft.md tests/example.jpg; do
+            git check-ignore --quiet --no-index -- "$path" || { echo "Missing ignore rule for $path"; exit 1; }
+          done
+          ignored=$(git ls-files --cached --ignored --exclude-standard)
+          test -z "$ignored" || { echo "Tracked files fall outside the public file list"; exit 1; }
+      - name: Check skill files and Python syntax
+        run: |
+          test -s skills/hotspot-discovery/SKILL.md
+          test -s skills/hotspot-discovery/references/research.md
+          test -s config/sources.toml
+          test -s tests/test_hotspot.py
+          test -s tests/test_cli_handoff.py
+          python -m compileall -q hotspot tests
+      - name: Run offline tests
+        run: python -X utf8 -m unittest discover -s tests -v

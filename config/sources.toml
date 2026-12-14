@@ -1,0 +1,66 @@
+[run]
+timezone = "America/Los_Angeles"
+top = 3
+lookback_days = 5
+event_limit = 6
+network_requests = 24
+network_seconds = 35
+web_searches = 20
+video_queries_per_event = 4
+fields = ["AI", "科技", "商业"]
+
+[weights]
+timeliness = 20
+audience = 20
+information_gap = 20
+standalone = 20
+source_quality = 10
+competition_and_effort = 10
+
+[[sources]]
+id = "google-trends-us"
+kind = "feed"
+url = "https://trends.google.com/trending/rss?geo=US"
+region = "US"
+limit = 12
+ttl_seconds = 900
+
+[[sources]]
+id = "hacker-news"
+kind = "hn"
+url = "https://hacker-news.firebaseio.com/v0/topstories.json"
+region = "海外技术社区"
+limit = 8
+ttl_seconds = 900
+
+[[sources]]
+id = "openai-news"
+kind = "feed"
+url = "https://openai.com/news/rss.xml"
+region = "官方发布"
+limit = 5
+ttl_seconds = 3600
+
+[[sources]]
+id = "deepmind-blog"
+kind = "feed"
+url = "https://deepmind.google/blog/rss.xml"
+region = "官方发布"
+limit = 5
+ttl_seconds = 3600
+
+[[sources]]
+id = "nvidia-blog"
+kind = "feed"
+url = "https://blogs.nvidia.com/feed/"
+region = "官方发布"
+limit = 5
+ttl_seconds = 3600
+
+[[sources]]
+id = "zhihu-hot-list"
+kind = "zhihu"
+url = "https://developer.zhihu.com/api/v1/content/hot_list"
+region = "知乎站内"
+limit = 12
+ttl_seconds = 900

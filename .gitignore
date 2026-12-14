@@ -1,0 +1,31 @@
+# 默认只公开下列文件。新增可公开文件时，先审核内容，再单独放行。
+# runs/、reports/、research_notes/、.cache/、.env 和所有素材均留在本地。
+*
+!/.gitignore
+!/AGENTS.md
+!/README.md
+
+!/config/
+!/config/sources.toml
+
+!/hotspot/
+!/hotspot/__init__.py
+!/hotspot/__main__.py
+!/hotspot/adapters.py
+!/hotspot/common.py
+!/hotspot/report.py
+!/hotspot/workflow.py
+
+!/skills/
+!/skills/hotspot-discovery/
+!/skills/hotspot-discovery/SKILL.md
+!/skills/hotspot-discovery/references/
+!/skills/hotspot-discovery/references/research.md
+
+!/tests/
+!/tests/test_hotspot.py
+!/tests/test_cli_handoff.py
+
+!/.github/
+!/.github/workflows/
+!/.github/workflows/ci.yml
